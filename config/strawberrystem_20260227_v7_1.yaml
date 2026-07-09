@@ -1,0 +1,27 @@
+# Ultralytics YOLO 🚀, AGPL-3.0 license
+# COCO128-seg dataset https://www.kaggle.com/ultralytics/coco128 (first 128 images from COCO train2017) by Ultralytics
+# Documentation: https://docs.ultralytics.com/datasets/segment/coco/
+# Example usage: yolo train data=coco128.yaml
+# parent
+# ├── ultralytics
+# └── datasets
+#     └── coco128-seg  ← downloads here (7 MB)
+
+# Train/val/test sets as 1) dir: path/to/imgs, 2) file: path/to/imgs.txt, or 3) list: [path/to/imgs1, path/to/imgs2, ..]
+path: /home/huanghanyang/Datasets/strawberry/strawberry_stem_datasets_v7_1_cls6 # dataset root dir
+train: train # train images (relative to 'path') 128 images
+val: val # val images (relative to 'path') 128 images
+test: test # test images (optional)
+
+# Classes 新七分类 排序后
+names:
+  0: Ripe
+  1: Ripe7
+  2: Ripe4
+  3: Ripe2
+  4: Unripe
+  5: Disease
+#  6: strawberry_flower
+
+# Download script/URL (optional)
+#download: https://github.com/ultralytics/assets/releases/download/v0.0.0/coco128-seg.zip
