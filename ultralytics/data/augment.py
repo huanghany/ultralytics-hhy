@@ -198,7 +198,7 @@ class Compose:
             >>> transformed_data = compose(input_data)
         """
         for t in self.transforms:
-            data = t(data)
+            data = t(data)  # 应用数据增强 顺序: mosaic 旋转 平移 缩放 剪切 透视
         return data
 
     def append(self, transform):
@@ -1111,7 +1111,7 @@ class RandomPerspective:
         self.shear = shear
         self.perspective = perspective
         self.border = border  # mosaic border
-        self.pre_transform = pre_transform
+        self.pre_transform = pre_transform  # 变换前 letterbox
 
     def affine_transform(self, img, border):
         """
@@ -1151,7 +1151,9 @@ class RandomPerspective:
         R = np.eye(3, dtype=np.float32)
         a = random.uniform(-self.degrees, self.degrees)
         # a += random.choice([-180, -90, 0, 90])  # add 90deg rotations to small rotations
-        s = random.uniform(1 - self.scale, 1 + self.scale)
+        # s = random.uniform(1 - self.scale, 1 + self.scale)
+        # 新代码（只缩小不放大，范围 0.5–1.0）
+        s = random.uniform(1 - self.scale, 0.9)
         # s = 2 ** random.uniform(-scale, scale)
         R[:2] = cv2.getRotationMatrix2D(angle=a, center=(0, 0), scale=s)
 
@@ -1174,6 +1176,79 @@ class RandomPerspective:
             else:  # affine
                 img = cv2.warpAffine(img, M[:2], dsize=self.size, borderValue=(114, 114, 114))
         return img, M, s
+
+    # affine_transform 修改版
+    def affine_transform_1(self, img, border):
+        """
+        Applies a controlled affine + perspective transformation to an image,
+        ensuring that rotated masks remain complete and scale is limited [0.5, 1.0].
+        """
+        # ----------------------------------------------
+        # Step 1. 旋转 ±10°，缩放 0.5~1.0
+        # ----------------------------------------------
+        angle = random.uniform(-10, 10)
+        scale = random.uniform(0.5, 1.0)
+
+        # ----------------------------------------------
+        # Step 2. 计算安全画布尺寸（防止旋转裁切）
+        # ----------------------------------------------
+        h, w = img.shape[:2]
+        new_w = int(w * abs(math.cos(math.radians(angle))) + h * abs(math.sin(math.radians(angle))))
+        new_h = int(h * abs(math.cos(math.radians(angle))) + w * abs(math.sin(math.radians(angle))))
+
+        pad_w, pad_h = (new_w - w) // 2, (new_h - h) // 2
+        canvas = np.full((new_h, new_w, 3), (114, 114, 114), dtype=img.dtype)
+        canvas[pad_h:pad_h + h, pad_w:pad_w + w] = img
+        img = canvas
+
+        # ----------------------------------------------
+        # Step 3. 构造各变换矩阵（中心、旋转、缩放、平移、透视）
+        # ----------------------------------------------
+        C = np.eye(3, dtype=np.float32)  # to center
+        C[0, 2] = -img.shape[1] / 2
+        C[1, 2] = -img.shape[0] / 2
+
+        R = np.eye(3, dtype=np.float32)
+        R[:2] = cv2.getRotationMatrix2D(center=(0, 0), angle=angle, scale=scale)
+
+        S = np.eye(3, dtype=np.float32)
+        S[0, 1] = math.tan(random.uniform(-self.shear, self.shear) * math.pi / 180)
+        S[1, 0] = math.tan(random.uniform(-self.shear, self.shear) * math.pi / 180)
+
+        T = np.eye(3, dtype=np.float32)
+        T[0, 2] = random.uniform(0.5 - self.translate, 0.5 + self.translate) * self.size[0]
+        T[1, 2] = random.uniform(0.5 - self.translate, 0.5 + self.translate) * self.size[1]
+
+        P = np.eye(3, dtype=np.float32)
+        P[2, 0] = random.uniform(-self.perspective, self.perspective)
+        P[2, 1] = random.uniform(-self.perspective, self.perspective)
+        # pad 平移矩阵（关键）
+        pad_matrix = np.eye(3, dtype=np.float32)
+        pad_matrix[0, 2] = pad_w
+        pad_matrix[1, 2] = pad_h
+        # ----------------------------------------------
+        # Step 4. 组合最终矩阵（顺序很重要）
+        # ----------------------------------------------
+        M = T @ S @ R @ P @ C @ pad_matrix
+        # ----------------------------------------------
+        # Step 5. 应用到图像
+        # ----------------------------------------------
+        if self.perspective:
+            img = cv2.warpPerspective(
+                img, M, dsize=self.size,
+                borderValue=(114, 114, 114)
+            )
+        else:
+            img = cv2.warpAffine(
+                img, M[:2], dsize=self.size,
+                borderValue=(114, 114, 114)
+            )
+
+        # ----------------------------------------------
+        # Step 6. 返回图像 + 变换矩阵
+        # （YOLOv8 的标签同步函数会用 M 自动更新 bbox 和 mask）
+        # ----------------------------------------------
+        return img, M, scale
 
     def apply_bboxes(self, bboxes, M):
         """
@@ -1981,7 +2056,7 @@ class Albumentations:
         Applies Albumentations transformations to input labels.
 
         This method applies a series of image augmentations using the Albumentations library. It can perform both
-        spatial and non-spatial transformations on the input image and its corresponding labels.
+        spatial and non-spatial transformations on the input image and its corresponding     labels.
 
         Args:
             labels (dict): A dictionary containing image data and annotations. Expected keys are:
@@ -2504,14 +2579,14 @@ def v8_transforms(dataset, imgsz, hyp, stretch=False):
         >>> transforms = v8_transforms(dataset, imgsz=640, hyp=hyp)
         >>> augmented_data = transforms(dataset[0])
     """
-    mosaic = Mosaic(dataset, imgsz=imgsz, p=hyp.mosaic)
-    affine = RandomPerspective(
+    mosaic = Mosaic(dataset, imgsz=imgsz, p=hyp.mosaic)  # 马赛克增强
+    affine = RandomPerspective(  # 随机透视变换
         degrees=hyp.degrees,
         translate=hyp.translate,
         scale=hyp.scale,
         shear=hyp.shear,
         perspective=hyp.perspective,
-        pre_transform=None if stretch else LetterBox(new_shape=(imgsz, imgsz)),
+        pre_transform=None if stretch else LetterBox(new_shape=(imgsz, imgsz)),  # 变换
     )
 
     pre_transform = Compose([mosaic, affine])
@@ -2537,13 +2612,13 @@ def v8_transforms(dataset, imgsz, hyp, stretch=False):
 
     return Compose(
         [
-            pre_transform,
-            MixUp(dataset, pre_transform=pre_transform, p=hyp.mixup),
-            CutMix(dataset, pre_transform=pre_transform, p=hyp.cutmix),
+            pre_transform,  #
+            MixUp(dataset, pre_transform=pre_transform, p=hyp.mixup),  #
+            CutMix(dataset, pre_transform=pre_transform, p=hyp.cutmix),  #
             Albumentations(p=1.0),
-            RandomHSV(hgain=hyp.hsv_h, sgain=hyp.hsv_s, vgain=hyp.hsv_v),
-            RandomFlip(direction="vertical", p=hyp.flipud),
-            RandomFlip(direction="horizontal", p=hyp.fliplr, flip_idx=flip_idx),
+            RandomHSV(hgain=hyp.hsv_h, sgain=hyp.hsv_s, vgain=hyp.hsv_v),  # hsv增强
+            RandomFlip(direction="vertical", p=hyp.flipud),  # 垂直翻转
+            RandomFlip(direction="horizontal", p=hyp.fliplr, flip_idx=flip_idx),  # 水平翻转
         ]
     )  # transforms
 

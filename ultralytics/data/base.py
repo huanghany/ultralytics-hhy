@@ -140,7 +140,7 @@ class BaseDataset(Dataset):
             self.cache_images()
 
         # Transforms
-        self.transforms = self.build_transforms(hyp=hyp)
+        self.transforms = self.build_transforms(hyp=hyp)  # 数据增强
 
     def get_img_files(self, img_path):
         """
@@ -373,7 +373,9 @@ class BaseDataset(Dataset):
 
     def __getitem__(self, index):
         """Return transformed label information for given index."""
-        return self.transforms(self.get_image_and_label(index))
+
+        # 添加imwrite
+        return self.transforms(self.get_image_and_label(index))  # 数据增强
 
     def get_image_and_label(self, index):
         """
