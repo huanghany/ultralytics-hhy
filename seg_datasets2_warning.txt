@@ -1,0 +1,33 @@
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/0457643b-strawberryVideo_20220913_20220913141414_A2_1_2_0_850_43th.jpg: 1 duplicate labels removed
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/05cc4c44-default37.jpeg: corrupt JPEG restored and saved
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/0822d63c-default21.jpeg: corrupt JPEG restored and saved
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/08c1c592-default12.jpeg: corrupt JPEG restored and saved
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/15a662c6-default16.jpeg: corrupt JPEG restored and saved
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/1690f183-_cgi-bin_mmwebwx-bin_webwxgetmsgimg_MsgID2669799742799358802skeycryp_hUion87.jpeg: corrupt JPEG restored and saved
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/1d47f3fa-strawberryVideo_20220912_20220912191644_1_1_1_0_1370_69th.jpg: 1 duplicate labels removed
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/2400a684-default33.jpeg: corrupt JPEG restored and saved
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/25b65522-strawberryVideo_20220913_20220913141414_A2_1_2_0_3470_174th.jpg: 1 duplicate labels removed
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/2c844a45-test_217.jpg: 1 duplicate labels removed
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/8cda0bba-default47.jpeg: corrupt JPEG restored and saved
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/90783d7e-default20.jpeg: corrupt JPEG restored and saved
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/94a135f0-default8.jpeg: corrupt JPEG restored and saved
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/b36779f0-default10.jpeg: corrupt JPEG restored and saved
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/b440cf35-strawberryVideo_20220903_2L_v20_A15_570_29th.jpg: 1 duplicate labels removed
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/cc821c2f-default9.jpeg: corrupt JPEG restored and saved
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/d6852d11-default26.jpeg: corrupt JPEG restored and saved
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/e778c7ee-strawberryVideo_20220913_20220913141414_A2_1_2_0_3010_151th.jpg: 1 duplicate labels removed
+train: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/train/images/ef1b33dc-default.jpeg: corrupt JPEG restored and saved
+val: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/val/images/06ac0d81-default2.jpeg: corrupt JPEG restored and saved
+val: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/val/images/130b252c-default35.jpeg: corrupt JPEG restored and saved
+val: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/val/images/23878775-default24.jpeg: corrupt JPEG restored and saved
+val: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/val/images/2faa3d5d-default28.jpeg: corrupt JPEG restored and saved
+val: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/val/images/30f571b8-2021-12-30-142449.jpg: 1 duplicate labels removed
+val: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/val/images/55937045-default1.jpeg: corrupt JPEG restored and saved
+val: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/val/images/5a915af9-strawberryVideo_20220913_20220913141414_A2_1_2_0_950_48th.jpg: 1 duplicate labels removed
+val: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/val/images/5d4fb740-20240113-104640_rack-4_right_RGB-18.jpg: 1 duplicate labels removed
+val: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/val/images/7f86f1df-default49.jpeg: corrupt JPEG restored and saved
+val: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/val/images/804d9017-default31.jpeg: corrupt JPEG restored and saved
+val: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/val/images/851e2f82-default39.jpeg: corrupt JPEG restored and saved
+val: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/val/images/8f98be19-default38.jpeg: corrupt JPEG restored and saved
+val: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/val/images/d5c2dd9a-default48.jpeg: corrupt JPEG restored and saved
+val: /home/huanghanyang/Datasets/stawberry/strawberry_7cls_datasets_v2/val/images/f6d014fa-default46.jpeg: corrupt JPEG restored and saved
